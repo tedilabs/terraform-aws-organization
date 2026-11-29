@@ -31,7 +31,7 @@ This module creates following resources.
 | Name | Source | Version |
 | ---- | ------ | ------- |
 | <a name="module_resource_group"></a> [resource\_group](#module\_resource\_group) | tedilabs/misc/aws//modules/resource-group | ~> 0.13.0 |
-| <a name="module_service_linked_role"></a> [service\_linked\_role](#module\_service\_linked\_role) | tedilabs/account/aws//modules/iam-service-linked-role | ~> 0.34.0 |
+| <a name="module_service_linked_role"></a> [service\_linked\_role](#module\_service\_linked\_role) | tedilabs/account/aws//modules/iam-service-linked-role | ~> 0.35.0 |
 
 ## Resources
 

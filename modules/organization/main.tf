@@ -24,6 +24,8 @@ locals {
     }
   }
   individual_trusted_accesses = toset([
+    # INFO: Use the CloudFormation StackSets `activate-organizations-access` API
+    "member.org.stacksets.cloudformation.amazonaws.com",
     # INFO: Using the IPAM `EnableIpamOrganizationAdminAccount` API, automatically grant trusted access to IPAM
     "ipam.amazonaws.com",
     "notifications.amazonaws.com",

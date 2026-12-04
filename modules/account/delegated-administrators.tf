@@ -34,6 +34,7 @@ locals {
 # INFO: confirmed service principals
 # - `access-analyzer.amazonaws.com`
 # - `account.amazonaws.com`
+# - `member.org.stacksets.cloudformation.amazonaws.com`
 # - `compute-optimizer.amazonaws.com`
 # - `config.amazonaws.com`
 # - `config-multiaccountsetup.amazonaws.com`

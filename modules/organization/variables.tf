@@ -16,6 +16,14 @@ variable "trusted_access_enabled_service_principals" {
   type        = set(string)
   default     = []
   nullable    = false
+
+  validation {
+    condition = (
+      !contains(var.trusted_access_enabled_service_principals, "aidevops.amazonaws.com") ||
+      contains(var.trusted_access_enabled_service_principals, "member.org.stacksets.cloudformation.amazonaws.com")
+    )
+    error_message = "`trusted_access_enabled_service_principals` must include `member.org.stacksets.cloudformation.amazonaws.com` when it includes `aidevops.amazonaws.com`."
+  }
 }
 
 variable "enabled_policy_types" {

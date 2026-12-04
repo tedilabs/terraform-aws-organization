@@ -38,6 +38,7 @@ locals {
   # INFO: confirmed service principals
   # - `access-analyzer.amazonaws.com`
   # - `account.amazonaws.com`
+  # - `aidevops.amazonaws.com`
   # - `auditmanager.amazonaws.com`
   # - `aws-artifact-account-sync.amazonaws.com`
   # - `billing-cost-management.amazonaws.com`

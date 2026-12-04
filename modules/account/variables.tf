@@ -60,6 +60,14 @@ variable "delegated_services" {
   }
 
   validation {
+    condition = (
+      !contains(var.delegated_services[*].name, "aidevops.amazonaws.com") ||
+      contains(var.delegated_services[*].name, "member.org.stacksets.cloudformation.amazonaws.com")
+    )
+    error_message = "`delegated_services` must include `member.org.stacksets.cloudformation.amazonaws.com` when it includes `aidevops.amazonaws.com`."
+  }
+
+  validation {
     condition = alltrue([
       for service in var.delegated_services :
       length(service.regions) > 0

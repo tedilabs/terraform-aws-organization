@@ -28,6 +28,8 @@ locals {
     "member.org.stacksets.cloudformation.amazonaws.com",
     # INFO: Using the IPAM `EnableIpamOrganizationAdminAccount` API, automatically grant trusted access to IPAM
     "ipam.amazonaws.com",
+    # INFO: Use the Network Manager `start-organization-service-access-update` API
+    "networkmanager.amazonaws.com",
     "notifications.amazonaws.com",
     "ram.amazonaws.com",
     "servicecatalog.amazonaws.com",

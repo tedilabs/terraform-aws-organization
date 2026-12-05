@@ -26,6 +26,8 @@ locals {
   individual_trusted_accesses = toset([
     # INFO: Use the CloudFormation StackSets `activate-organizations-access` API
     "member.org.stacksets.cloudformation.amazonaws.com",
+    # INFO: Use the AWS Health `enable-health-service-access-for-organization` API
+    "health.amazonaws.com",
     # INFO: Using the IPAM `EnableIpamOrganizationAdminAccount` API, automatically grant trusted access to IPAM
     "ipam.amazonaws.com",
     "notifications.amazonaws.com",
@@ -50,7 +52,6 @@ locals {
   # - `detective.amazonaws.com`
   # - `eks.amazonaws.com`
   # - `fms.amazonaws.com`
-  # - `health.amazonaws.com`
   # - `inspector2.amazonaws.com`
   # - `macie.amazonaws.com`
   # - `reporting.trustedadvisor.amazonaws.com`

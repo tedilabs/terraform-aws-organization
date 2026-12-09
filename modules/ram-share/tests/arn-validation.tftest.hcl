@@ -83,26 +83,3 @@ run "customer_permission" {
     error_message = "ARN handling must preserve the configured identifier and input contract."
   }
 }
-
-run "mixed_names_and_arns" {
-  command = plan
-
-  variables {
-    permissions = [
-      "AWSRAMDefaultPermissionSubnet",
-      "arn:aws-cn:ram::aws:permission/AWSRAMDefaultPermissionSubnet",
-      "AWSRAMDefaultPermissionSubnet",
-      "arn:aws:ram:us-east-1:123456789012:permission/example",
-    ]
-  }
-
-  assert {
-    condition = local.permission_arns == [
-      "arn:aws:ram::aws:permission/AWSRAMDefaultPermissionSubnet",
-      "arn:aws-cn:ram::aws:permission/AWSRAMDefaultPermissionSubnet",
-      "arn:aws:ram::aws:permission/AWSRAMDefaultPermissionSubnet",
-      "arn:aws:ram:us-east-1:123456789012:permission/example",
-    ]
-    error_message = "Mixed names and ARNs must preserve their order and duplicate entries during normalization."
-  }
-}

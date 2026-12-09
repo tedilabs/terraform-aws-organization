@@ -15,13 +15,17 @@ locals {
 }
 
 locals {
-  permission_arns = [
+  is_arn = [
     for permission in var.permissions :
-    (try(
+    try(
       provider::aws::arn_parse(permission).service == "ram" &&
       can(regex("^permission/.+$", provider::aws::arn_parse(permission).resource)),
       false,
-      )
+    )
+  ]
+  permission_arns = [
+    for index, permission in var.permissions :
+    (local.is_arn[index]
       ? permission
       : "arn:aws:ram::aws:permission/${permission}"
     )

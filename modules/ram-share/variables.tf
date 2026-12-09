@@ -19,7 +19,7 @@ variable "external_principals_allowed" {
 }
 
 variable "permissions" {
-  description = "(Optional) A list of the names of the RAM permission to associate with the resource share. If you do not specify, RAM automatically attaches the default version of the permission for each resource type. You can associate only one permission with each resource type included in the resource share."
+  description = "(Optional) A list of the names or ARNs of the RAM permissions to associate with the resource share. If you do not specify, RAM automatically attaches the default version of the permission for each resource type. You can associate only one permission with each resource type included in the resource share."
   type        = list(string)
   default     = []
   nullable    = false

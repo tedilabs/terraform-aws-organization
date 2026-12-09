@@ -17,7 +17,11 @@ locals {
 locals {
   permission_arns = [
     for permission in var.permissions :
-    (startswith(permission, "arn:aws:ram:")
+    (try(
+      provider::aws::arn_parse(permission).service == "ram" &&
+      can(regex("^permission/.+$", provider::aws::arn_parse(permission).resource)),
+      false,
+      )
       ? permission
       : "arn:aws:ram::aws:permission/${permission}"
     )

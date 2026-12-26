@@ -181,7 +181,7 @@ resource "aws_servicequotas_template_association" "this" {
 
 module "service_linked_role" {
   source  = "tedilabs/account/aws//modules/iam-service-linked-role"
-  version = "~> 0.35.0"
+  version = "~> 0.37.0"
 
   for_each = {
     for service_principal, role in local.service_linked_roles :
